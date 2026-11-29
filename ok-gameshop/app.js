@@ -19,20 +19,20 @@ const catKeywords = {
 };
 
 const itemsDB = [
-  { id: 1, title: "Black Myth: Wukong", cat: "pc", platforms: ["steam", "epic"], size: 128, price: 180, img: "https://cdn.cloudflare.steamstatic.com/steam/apps/2358720/library_600x900.jpg" },
-  { id: 2, title: "God of War Ragnarök", cat: "pc", platforms: ["steam", "epic"], size: 145, price: 180, img: "https://cdn.cloudflare.steamstatic.com/steam/apps/2322010/library_600x900.jpg" },
-  { id: 3, title: "Ghost of Tsushima", cat: "pc", platforms: ["steam", "epic"], size: 68, price: 120, img: "https://cdn.cloudflare.steamstatic.com/steam/apps/2215430/library_600x900.jpg" },
-  { id: 4, title: "EA SPORTS FC 25", cat: "pc", platforms: ["steam", "epic"], size: 54, price: 100, img: "https://cdn.cloudflare.steamstatic.com/steam/apps/2669320/library_600x900.jpg" },
-  { id: 5, title: "Horizon Forbidden West", cat: "pc", platforms: ["steam", "epic"], size: 115, price: 150, img: "https://cdn.cloudflare.steamstatic.com/steam/apps/2420110/library_600x900.jpg" },
-  { id: 6, title: "Silent Hill 2 Remake", cat: "pc", platforms: ["steam"], size: 50, price: 100, img: "https://cdn.cloudflare.steamstatic.com/steam/apps/2124490/library_600x900.jpg" },
-  { id: 7, title: "Red Dead Redemption 2", cat: "pc", platforms: ["steam", "epic"], size: 118, price: 150, img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/library_600x900.jpg" },
-  { id: 8, title: "Grand Theft Auto V", cat: "pc", platforms: ["steam", "epic"], size: 108, price: 120, img: "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/library_600x900.jpg" },
-  { id: 9, title: "Cyberpunk 2077", cat: "pc", platforms: ["steam", "epic"], size: 86, price: 120, img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/library_600x900.jpg" },
-  { id: 10, title: "Forza Horizon 5", cat: "pc", platforms: ["steam"], size: 132, price: 150, img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1551360/library_600x900.jpg" },
-  { id: 11, title: "Elden Ring", cat: "pc", platforms: ["steam"], size: 60, price: 100, img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/library_600x900.jpg" },
-  { id: 12, title: "The Last of Us Part I", cat: "pc", platforms: ["steam", "epic"], size: 78, price: 120, img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1888930/library_600x900.jpg" },
-  { id: 13, title: "Hogwarts Legacy", cat: "pc", platforms: ["steam", "epic"], size: 85, price: 120, img: "https://cdn.cloudflare.steamstatic.com/steam/apps/990080/library_600x900.jpg" },
-  { id: 14, title: "Resident Evil 4 Remake", cat: "pc", platforms: [], size: 62, price: 100, img: "https://cdn.cloudflare.steamstatic.com/steam/apps/2050650/library_600x900.jpg" }
+  { id: 1, title: "Black Myth: Wukong", cat: "pc", platforms: ["steam", "epic"], size: 128, price: 180, img: "posters/1.jpg" },
+  { id: 2, title: "God of War Ragnarök", cat: "pc", platforms: ["steam", "epic"], size: 145, price: 180, img: "posters/2.jpg" },
+  { id: 3, title: "Ghost of Tsushima", cat: "pc", platforms: ["steam", "epic"], size: 68, price: 120, img: "posters/3.jpg" },
+  { id: 4, title: "EA SPORTS FC 25", cat: "pc", platforms: ["steam", "epic"], size: 54, price: 100, img: "posters/4.jpg" },
+  { id: 5, title: "Horizon Forbidden West", cat: "pc", platforms: ["steam", "epic"], size: 115, price: 150, img: "posters/5.jpg" },
+  { id: 6, title: "Silent Hill 2 Remake", cat: "pc", platforms: ["steam"], size: 50, price: 100, img: "posters/6.jpg" },
+  { id: 7, title: "Red Dead Redemption 2", cat: "pc", platforms: ["steam", "epic"], size: 118, price: 150, img: "posters/7.jpg" },
+  { id: 8, title: "Grand Theft Auto V", cat: "pc", platforms: ["steam", "epic"], size: 108, price: 120, img: "posters/8.jpg" },
+  { id: 9, title: "Cyberpunk 2077", cat: "pc", platforms: ["steam", "epic"], size: 86, price: 120, img: "posters/9.jpg" },
+  { id: 10, title: "Forza Horizon 5", cat: "pc", platforms: ["steam"], size: 132, price: 150, img: "posters/10.jpg" },
+  { id: 11, title: "Elden Ring", cat: "pc", platforms: ["steam"], size: 60, price: 100, img: "posters/11.jpg" },
+  { id: 12, title: "The Last of Us Part I", cat: "pc", platforms: ["steam", "epic"], size: 78, price: 120, img: "posters/12.jpg" },
+  { id: 13, title: "Hogwarts Legacy", cat: "pc", platforms: ["steam", "epic"], size: 85, price: 120, img: "posters/13.jpg" },
+  { id: 14, title: "Resident Evil 4 Remake", cat: "pc", platforms: [], size: 62, price: 100, img: "posters/14.jpg" }
 ];
 
 let selectedSet = new Set();
@@ -126,11 +126,11 @@ function normalizeText(str) {
   return (str || '')
     .toLowerCase()
     .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
+    .replace(/[\u0300-\u036f]/g, '')
     .replace(/[أإآ]/g, 'ا')
     .replace(/ة/g, 'ه')
     .replace(/ى/g, 'ي')
-    .replace(/[ً-ٟ]/g, '')
+    .replace(/[\u064B-\u065F]/g, '')
     .trim();
 }
 
@@ -282,7 +282,7 @@ function updateBar() {
 }
 
 function buildRequestDashedCardHTML(prefill = '') {
-  const safePrefill = prefill.replace(/'/g, "\'");
+  const safePrefill = prefill.replace(/'/g, "\\'");
   return `
     <div class="request-dashed-card" onclick="openRequestModal('${safePrefill}')">
       <svg class="dashed-svg-frame" viewBox="0 0 210 280" preserveAspectRatio="none">
@@ -488,7 +488,7 @@ function renderPage() {
               <span>ابحث في كل الأقسام</span>
             </button>
           ` : ''}
-          <button class="btn-tac" onclick="openRequestModal('${rawQuery.replace(/'/g, "\'")}')">
+          <button class="btn-tac" onclick="openRequestModal('${rawQuery.replace(/'/g, "\\'")}')">
             <span class="material-symbols-rounded" style="font-size:18px;">add_box</span>
             <span>اطلب إضافة "${rawQuery}"</span>
           </button>
@@ -665,9 +665,7 @@ function submitGameRequest() {
     return;
   }
 
-  const msg = encodeURIComponent(`مرحباً OK Gameshop، أرجو إضافة:
-• الاسم: ${title}${note ? `
-• ملاحظات: ${note}` : ''}`);
+  const msg = encodeURIComponent(`مرحباً OK Gameshop، أرجو إضافة:\n• الاسم: ${title}${note ? `\n• ملاحظات: ${note}` : ''}`);
   window.open(`https://t.me/+eqmkUEpaxWM2ZDY0?text=${msg}`, '_blank');
   closeAllModals();
   showToast('تم تحويل طلبك إلى تيليغرام بنجاح', 'success');
