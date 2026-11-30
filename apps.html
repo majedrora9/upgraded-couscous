@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تطبيقات Veloqra - حسابي و سمارت ستور</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,500,0..1,0" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['IBM Plex Sans Arabic', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #4a8df8, #286ee0);
+      border-radius: 99px;
+    }
+
+    .material-symbols-rounded {
+      font-family: 'Material Symbols Rounded';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 20px;
+      line-height: 1;
+      display: inline-block;
+      white-space: nowrap;
+      direction: ltr;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #page-loader {
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    #page-loader.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .simple-spinner {
+      width: 38px;
+      height: 38px;
+      border: 3.5px solid #e2e8f0;
+      border-top-color: #286ee0;
+      border-radius: 50%;
+      animation: spinLoader 0.75s linear infinite;
+    }
+
+    @keyframes spinLoader {
+      to { transform: rotate(360deg); }
+    }
+
+    .app-card {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 1.5rem;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .app-card:hover {
+      transform: translateY(-4px);
+      border-color: #93c5fd;
+      box-shadow: 0 18px 36px -12px rgba(40, 110, 224, 0.12);
+    }
+
+    .toast-box {
+      transform: translateY(-130%);
+      opacity: 0;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .toast-box.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="bg-slate-50/70 text-slate-800 antialiased flex flex-col min-h-screen selection:bg-[#FCD667] selection:text-slate-900">
+
+  <div id="page-loader" class="fixed inset-0 z-50 flex items-center justify-center bg-white">
+    <div class="simple-spinner"></div>
+  </div>
+
+  <div id="toast" class="toast-box fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-white border border-amber-200 shadow-xl rounded-2xl px-4 py-3 flex items-center gap-3 w-[92%] max-w-sm pointer-events-none">
+    <div class="w-8 h-8 rounded-full bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center shrink-0">
+      <span class="material-symbols-rounded text-lg">info</span>
+    </div>
+    <p id="toastText" class="text-xs sm:text-sm font-bold text-slate-800">الرابط غير متاح حالياً</p>
+  </div>
+
+  <header class="sticky top-0 z-40 px-4 pt-3">
+    <nav class="bg-white/90 backdrop-blur-md max-w-5xl mx-auto border border-slate-200/90 rounded-2xl px-4 sm:px-6 py-3 shadow-xs flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#286ee0] to-[#4a8df8] text-white flex items-center justify-center shadow-sm">
+          <span class="material-symbols-rounded text-2xl">apps</span>
+        </div>
+        <div class="leading-tight">
+          <span class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight block">تطبيقات فيلوكرا</span>
+        </div>
+      </a>
+
+    </nav>
+  </header>
+
+  <main class="w-full flex-1 py-10 sm:py-14 px-4">
+    <div class="max-w-5xl mx-auto space-y-10">
+
+      <div class="text-center max-w-xl mx-auto space-y-2.5">
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          تطبيقات منصة فيلوكرا
+        </h1>
+        <p class="text-slate-500 text-xs sm:text-sm leading-relaxed">
+		  حلول برمجية عملية لتسهيل عملياتك اليومية بتصميم أنيق ومدعوم لكل الأجهزة
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+
+        <article class="app-card p-6 sm:p-7 flex flex-col justify-between gap-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3.5">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                  <span class="material-symbols-rounded text-3xl">account_balance_wallet</span>
+                </div>
+                <div>
+                  <h2 class="text-xl font-extrabold text-slate-900">تطبيق حسابي</h2>
+                </div>
+              </div>
+
+              <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200 shrink-0">
+                قريباً
+              </span>
+            </div>
+
+            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+              تطبيق متكامل لتتبع المصاريف الشخصية، الديون، والمدفوعات اليومية بالليرة السورية والدولار مع تقارير واضحة وحفظ آمن على جهازك وامكانية تصدير صور وفواتير لحساباتك ومشاركتها وامكانية مشاركة مصروف معين مع أحد بمشاركة رابط دعوة معين
+            </p>
+
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/80 text-[11px] font-semibold text-slate-700">إدارة المصاريف</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/80 text-[11px] font-semibold text-slate-700">دعم عملات متعددة</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/80 text-[11px] font-semibold text-slate-700">مشاركة عبر الإنترنت</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/80 text-[11px] font-semibold text-slate-700">تقارير سريعة</span>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-100 space-y-2.5">
+            <button type="button" onclick="handleDownloadClick(this)" class="group w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer">
+              <span class="material-symbols-rounded text-xl">android</span>
+              <span>تحميل للأندرويد</span>
+              <span class="material-symbols-rounded text-base transition-transform duration-200 group-hover:translate-y-0.5">download</span>
+            </button>
+            <p class="download-status hidden text-center text-xs font-bold text-amber-700 bg-amber-50 border border-amber-200/80 rounded-xl py-2 px-3">
+              الرابط غير متاح حالياً
+            </p>
+          </div>
+        </article>
+
+        <article class="app-card p-6 sm:p-7 flex flex-col justify-between gap-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3.5">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#286ee0] to-[#4a8df8] text-white flex items-center justify-center shadow-sm shrink-0">
+                  <span class="material-symbols-rounded text-3xl">storefront</span>
+                </div>
+                <div>
+                  <h2 class="text-xl font-extrabold text-slate-900">سمارت ستور</h2>
+                </div>
+              </div>
+
+              <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200 shrink-0">
+                قريباً
+              </span>
+            </div>
+
+            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+              نظام متجر ذكي متكامل لإدارة المنتجات، المخزون، المبيعات، وطلبات الزبائن بواجهة سريعة تناسب أصحاب المحلات والمتاجر واستخراج الفواتير ومشاركتها والاستعلام عن سعر منتج بدون اضافته لفاتورة ما
+            </p>
+
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/80 text-[11px] font-semibold text-slate-700">إدارة المخزون</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/80 text-[11px] font-semibold text-slate-700">فواتير سريعة</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/80 text-[11px] font-semibold text-slate-700">متابعة الطلبات</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/80 text-[11px] font-semibold text-slate-700">إحصائيات الأرباح</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/80 text-[11px] font-semibold text-slate-700">ماسح باركود</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/80 text-[11px] font-semibold text-slate-700">مشاركة عبر الإنترنت</span>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-100 space-y-2.5">
+            <button type="button" onclick="handleDownloadClick(this)" class="group w-full py-3.5 px-5 rounded-xl bg-[#286ee0] hover:bg-[#1d5bc4] active:scale-[0.99] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer">
+              <span class="material-symbols-rounded text-xl">android</span>
+              <span>تحميل للأندرويد</span>
+              <span class="material-symbols-rounded text-base transition-transform duration-200 group-hover:translate-y-0.5">download</span>
+            </button>
+            <p class="download-status hidden text-center text-xs font-bold text-amber-700 bg-amber-50 border border-amber-200/80 rounded-xl py-2 px-3">
+              الرابط غير متاح حالياً
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="py-6 px-4 text-center mt-auto">
+    <p class="text-xs text-slate-400">
+      هذه النسخة تجريبية من منصة فيلوكرا وليست مربوطة مع أي قاعدة بيانات، فقط لغرض التجربة قبل النشر
+    </p>
+  </footer>
+
+  <script>
+    let toastTimer;
+
+    function handleDownloadClick(btn) {
+      const statusMsg = btn.parentElement.querySelector('.download-status');
+      if (statusMsg) {
+        statusMsg.classList.remove('hidden');
+      }
+
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = 'الرابط غير متاح حالياً';
+      toast.classList.add('show');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    window.addEventListener('load', () => {
+      const loader = document.getElementById('page-loader');
+      if (loader) {
+        loader.classList.add('fade-out');
+        setTimeout(() => loader.remove(), 400);
+      }
+    });
+  </script>
+
+</body>
+</html>
