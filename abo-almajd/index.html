@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <title>أبو المجد - حجز موعد</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1a1a1a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+	
+@font-face {
+  font-family: "Arab";
+  src: url("arab.ttf") format("truetype");
+}
+
+* {
+  box-sizing: border-box;
+  font-family: "Arab", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+	
+
+    body {
+      background-color: #f8f9fa;
+      background-image: radial-gradient(#d4af3718 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: #333;
+      margin: 0;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100dvh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* --- خلفية المقصات العائمة --- */
+    .floating-scissors {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .scissor-icon {
+      position: absolute;
+      color: #d4af37;
+      opacity: 0.16;
+      animation: floatScissor 12s ease-in-out infinite;
+    }
+
+    .scissor-icon.s1 { top: 8%; right: 8%; width: 46px; animation-duration: 11s; }
+    .scissor-icon.s2 { top: 22%; left: 7%; width: 38px; animation-duration: 14s; animation-delay: -2s; }
+    .scissor-icon.s3 { bottom: 25%; right: 6%; width: 42px; animation-duration: 13s; animation-delay: -5s; }
+    .scissor-icon.s4 { bottom: 14%; left: 10%; width: 50px; animation-duration: 16s; animation-delay: -7s; }
+    .scissor-icon.s5 { top: 50%; left: 48%; width: 32px; opacity: 0.09; animation-duration: 15s; animation-delay: -4s; }
+
+    @keyframes floatScissor {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-20px) rotate(22deg);
+      }
+    }
+
+    /* --- الحاوية الرئيسية --- */
+    main.container {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      margin-top: 38px;
+      margin-bottom: 24px;
+      padding: 36px 24px;
+      border-radius: 22px;
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);
+      text-align: center;
+      max-width: 440px;
+      width: 100%;
+      position: relative;
+      z-index: 20;
+    }
+
+    .demo-badge {
+      display: inline-block;
+      background: #fbf3d5;
+      color: #8a6d1b;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 50px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      color: #1a1a1a;
+      font-weight: 900;
+      font-size: 1.9rem;
+      border-bottom: 3px solid #d4af37;
+      display: inline-block;
+      padding-bottom: 10px;
+      margin: 0 0 26px 0;
+    }
+
+    /* --- الفورم والحقول --- */
+    .booking-form form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      text-align: right;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      position: relative;
+    }
+
+    label {
+      font-size: 0.95rem;
+      color: #222;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px 15px;
+      border: 2px solid #eee;
+      border-radius: 12px;
+      background-color: #fafafa;
+      font-size: 1rem;
+      color: #1a1a1a;
+      outline: none;
+      direction: rtl;
+      text-align: right;
+      transition: all 0.25s ease;
+    }
+
+    input:focus {
+      border-color: #d4af37;
+      background-color: #fff;
+      box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.12);
+    }
+
+    /* --- القائمة المنسدلة المخصصة (Custom Select) --- */
+    .custom-select {
+      position: relative;
+      width: 100%;
+      user-select: none;
+      z-index: 10;
+    }
+
+    .custom-select.open {
+      z-index: 999;
+    }
+
+    .custom-select-trigger {
+      width: 100%;
+      padding: 14px 15px;
+      border: 2px solid #eee;
+      border-radius: 12px;
+      background-color: #fafafa;
+      font-size: 1rem;
+      color: #1a1a1a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .custom-select.open .custom-select-trigger {
+      border-color: #d4af37;
+      background-color: #fff;
+      box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.12);
+    }
+
+    .chevron {
+      width: 18px;
+      height: 18px;
+      color: #d4af37;
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .custom-select.open .chevron {
+      transform: rotate(180deg);
+    }
+
+    .custom-options {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      border-radius: 14px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+      max-height: 215px;
+      overflow-y: auto;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .custom-select.open .custom-options {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .custom-options::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .custom-options::-webkit-scrollbar-thumb {
+      background: #d4af37;
+      border-radius: 10px;
+    }
+
+    .custom-option {
+      padding: 13px 16px;
+      font-size: 0.96rem;
+      color: #222;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      border-bottom: 1px solid #f2f2f2;
+      transition: background 0.15s ease;
+    }
+
+    .custom-option:last-child {
+      border-bottom: none;
+    }
+
+    .custom-option:hover,
+    .custom-option:active {
+      background-color: #fdf9ec;
+    }
+
+    .custom-option.selected {
+      background-color: #fbf3d5;
+      color: #1a1a1a;
+      font-weight: bold;
+    }
+
+    .option-check {
+      color: #d4af37;
+      font-weight: bold;
+      display: none;
+    }
+
+    .custom-option.selected .option-check {
+      display: inline;
+    }
+
+    .custom-option.disabled {
+      color: #999;
+      cursor: not-allowed;
+      background: #fafafa;
+    }
+
+    /* --- زر الحجز --- */
+    .btn-book {
+      background-color: #1a1a1a;
+      color: #ffffff;
+      border: none;
+      padding: 16px;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 6px;
+      box-shadow: 0 8px 20px rgba(26, 26, 26, 0.18);
+      transition: all 0.25s ease;
+    }
+
+    .btn-book:hover {
+      background-color: #d4af37;
+      color: #1a1a1a;
+    }
+
+    .btn-book:active {
+      transform: scale(0.98);
+    }
+
+    .btn-book:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .error {
+      background: #ffeaea;
+      color: #c0392b;
+      border: 1px solid #f5b7b1;
+      padding: 12px;
+      border-radius: 12px;
+      text-align: center;
+      margin-bottom: 15px;
+      font-size: 0.92rem;
+    }
+
+    /* --- الإشعار المنبثق (Toast) --- */
+    .toast-container {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      left: 16px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .toast-notification {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: #1a1a1a;
+      padding: 14px 18px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      direction: rtl;
+      transform: translateY(-130%);
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s;
+      opacity: 0;
+      pointer-events: auto;
+    }
+
+    .toast-notification.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .toast-icon {
+      background: rgba(46, 213, 115, 0.18);
+      border: 1px solid rgba(46, 213, 115, 0.4);
+      color: #20bf6b;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .toast-content {
+      font-size: 0.92rem;
+      font-weight: bold;
+    }
+
+    /* --- الفوتر --- */
+    footer {
+      margin-top: auto;
+      padding: 12px 0 24px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: #888;
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 440px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- خلفية أيقونات المقصات العائمة -->
+<div class="floating-scissors" aria-hidden="true">
+  <svg class="scissor-icon s1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="6" cy="6" r="3"></circle>
+    <circle cx="6" cy="18" r="3"></circle>
+    <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
+    <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
+    <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
+  </svg>
+  <svg class="scissor-icon s2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="6" cy="6" r="3"></circle>
+    <circle cx="6" cy="18" r="3"></circle>
+    <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
+    <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
+    <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
+  </svg>
+  <svg class="scissor-icon s3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="6" cy="6" r="3"></circle>
+    <circle cx="6" cy="18" r="3"></circle>
+    <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
+    <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
+    <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
+  </svg>
+  <svg class="scissor-icon s4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="6" cy="6" r="3"></circle>
+    <circle cx="6" cy="18" r="3"></circle>
+    <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
+    <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
+    <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
+  </svg>
+  <svg class="scissor-icon s5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="6" cy="6" r="3"></circle>
+    <circle cx="6" cy="18" r="3"></circle>
+    <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
+    <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
+    <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
+  </svg>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<main class="container">
+  <h1>ابـو الـمـجـد</h1>
+  
+  <div id="errorMessage" class="error" style="display: none;"></div>
+
+  <div class="booking-form">
+    <form id="bookingForm">
+
+      <div class="field-group">
+        <label for="nameInput">اسمك:</label>
+        <input id="nameInput" name="name" placeholder="ادخل اسمك" required autocomplete="off">
+      </div>
+
+      <!-- قائمة اليوم المخصصة -->
+      <div class="field-group">
+        <label>اليوم:</label>
+        <input type="hidden" id="daySelect" name="day" value="">
+        <div class="custom-select" id="customDaySelect">
+          <div class="custom-select-trigger" tabindex="0">
+            <span id="dayTriggerText">اختر اليوم</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+          <div class="custom-options" id="dayOptionsList">
+            <!-- يتم تعبئتها تلقائياً ببيانات العرض -->
+          </div>
+        </div>
+      </div>
+
+      <!-- قائمة الوقت المخصصة -->
+      <div class="field-group">
+        <label>الوقت:</label>
+        <input type="hidden" id="timeSelect" name="time" value="" required>
+        <div class="custom-select" id="customTimeSelect">
+          <div class="custom-select-trigger" tabindex="0">
+            <span id="timeTriggerText">اختر الوقت</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+          <div class="custom-options" id="timeOptionsList">
+            <!-- يتم تعبئتها ديناميكياً عبر الجافاسكربت -->
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-book" id="submitBtn">
+        <span>حجز موعد</span>
+      </button>
+
+    </form>
+  </div>
+</main>
+
+<footer>
+  <p>هذه النسخة تجريبية من منصة فيلوكرا وليست مربوطة مع أي قاعدة بيانات، فقط لغرض التجربة قبل النشر</p>
+</footer>
+
+<script>
+// بيانات افتراضية للاستعراض (تعمل بدون سيرفر)
+const demoDays = ["السبت", "الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس"];
+const allTimes = [
+  "10:00 AM", "10:30 AM", "11:00 AM", "11:30 AM",
+  "12:00 PM", "12:30 PM", "01:00 PM", "02:00 PM",
+  "02:30 PM", "03:00 PM", "04:00 PM", "04:30 PM",
+  "05:00 PM", "06:00 PM", "06:30 PM", "07:00 PM",
+  "08:00 PM", "08:30 PM", "09:00 PM"
+];
+
+// حجوزات وهمية مسبقة لإظهار ميزة إخفاء المواعيد المحجوزة
+let allBookings = [
+  { name: "أحمد", day: "السبت", time: "11:00 AM", status: "active" },
+  { name: "عمر", day: "السبت", time: "04:00 PM", status: "active" },
+  { name: "كريم", day: "الأحد", time: "06:00 PM", status: "active" }
+];
+
+// دالة تحويل AM / PM للعرض العربي
+function formatTimeArabic(timeStr) {
+  if (!timeStr) return '';
+  if (/AM/i.test(timeStr)) {
+    return timeStr.replace(/\s*AM/i, ' صباحاً');
+  }
+  const hour = parseInt(timeStr.split(':')[0], 10);
+  if (hour === 12 || hour === 1 || hour === 2) {
+    return timeStr.replace(/\s*PM/i, ' ظهراً');
+  } else if (hour >= 3 && hour <= 5) {
+    return timeStr.replace(/\s*PM/i, ' عصراً');
+  } else {
+    return timeStr.replace(/\s*PM/i, ' مساءً');
+  }
+}
+
+// --- منطق القوائم المخصصة (Custom Select) ---
+function setupCustomSelect(wrapperId, hiddenInputId, triggerTextId, onChangeCallback) {
+  const wrapper = document.getElementById(wrapperId);
+  const trigger = wrapper.querySelector('.custom-select-trigger');
+  const hiddenInput = document.getElementById(hiddenInputId);
+  const triggerText = document.getElementById(triggerTextId);
+
+  trigger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    document.querySelectorAll('.custom-select').forEach(el => {
+      if (el !== wrapper) el.classList.remove('open');
+    });
+    wrapper.classList.toggle('open');
+  });
+
+  wrapper.addEventListener('click', (e) => {
+    const option = e.target.closest('.custom-option');
+    if (!option || option.classList.contains('disabled')) return;
+
+    const val = option.getAttribute('data-value');
+    const labelText = option.getAttribute('data-label') || val;
+
+    hiddenInput.value = val;
+    triggerText.textContent = labelText;
+
+    wrapper.querySelectorAll('.custom-option').forEach(opt => opt.classList.remove('selected'));
+    option.classList.add('selected');
+    wrapper.classList.remove('open');
+
+    if (onChangeCallback) onChangeCallback(val);
+  });
+}
+
+document.addEventListener('click', () => {
+  document.querySelectorAll('.custom-select').forEach(el => el.classList.remove('open'));
+});
+
+// تعبئة الأيام وتحديد أول يوم تلقائياً
+function initDaySelect() {
+  const dayOptionsList = document.getElementById('dayOptionsList');
+  dayOptionsList.innerHTML = '';
+
+  demoDays.forEach((d, idx) => {
+    const div = document.createElement('div');
+    div.className = 'custom-option' + (idx === 0 ? ' selected' : '');
+    div.setAttribute('data-value', d);
+    div.innerHTML = `<span>${d}</span><span class="option-check">✓</span>`;
+    dayOptionsList.appendChild(div);
+  });
+
+  if (demoDays.length > 0) {
+    document.getElementById('daySelect').value = demoDays[0];
+    document.getElementById('dayTriggerText').textContent = demoDays[0];
+  }
+}
+
+// تحديث الأوقات المتاحة حسب اليوم المختار
+function updateTimes() {
+  const selectedDay = document.getElementById('daySelect').value;
+  const timeOptionsList = document.getElementById('timeOptionsList');
+  const timeInput = document.getElementById('timeSelect');
+  const timeTriggerText = document.getElementById('timeTriggerText');
+
+  timeOptionsList.innerHTML = '';
+  timeInput.value = '';
+  
+  let firstAvailableTime = null;
+
+  allTimes.forEach(t => {
+    const isTaken = allBookings.some(b => b.time === t && b.day === selectedDay && b.status === 'active');
+
+    if (!isTaken) {
+      const arabicLabel = formatTimeArabic(t);
+      const div = document.createElement('div');
+      div.className = 'custom-option';
+      div.setAttribute('data-value', t);
+      div.setAttribute('data-label', arabicLabel);
+      div.innerHTML = `<span>${arabicLabel}</span><span class="option-check">✓</span>`;
+
+      if (!firstAvailableTime) {
+        firstAvailableTime = t;
+        div.classList.add('selected');
+        timeInput.value = t;
+        timeTriggerText.textContent = arabicLabel;
+      }
+
+      timeOptionsList.appendChild(div);
+    }
+  });
+
+  if (!firstAvailableTime) {
+    const div = document.createElement('div');
+    div.className = 'custom-option disabled';
+    div.textContent = "لا توجد مواعيد متاحة";
+    timeOptionsList.appendChild(div);
+    timeTriggerText.textContent = "لا توجد مواعيد متاحة";
+  }
+}
+
+// إظهار الإشعار التفاعلي
+function showToast(message) {
+  const container = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  toast.className = 'toast-notification';
+  toast.innerHTML = `
+    <div class="toast-icon">✓</div>
+    <div class="toast-content">${message}</div>
+  `;
+  container.appendChild(toast);
+  setTimeout(() => toast.classList.add('show'), 50);
+  setTimeout(() => {
+    toast.classList.remove('show');
+    setTimeout(() => toast.remove(), 400);
+  }, 4000);
+}
+
+// محاكاة إرسال الحجز مباشرة في المتصفح (بدون سيرفر)
+document.getElementById('bookingForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  const nameInput = document.getElementById('nameInput');
+  const dayInput = document.getElementById('daySelect');
+  const timeInput = document.getElementById('timeSelect');
+  const errorDiv = document.getElementById('errorMessage');
+  const submitBtn = document.getElementById('submitBtn');
+  
+  errorDiv.style.display = 'none';
+
+  if (!timeInput.value) {
+    errorDiv.textContent = 'يرجى اختيار وقت متاح للحجز.';
+    errorDiv.style.display = 'block';
+    return;
+  }
+
+  submitBtn.disabled = true;
+  const originalBtnHTML = submitBtn.innerHTML;
+  submitBtn.innerHTML = '<span>جاري تأكيد الحجز...</span>';
+
+  const displayTime = formatTimeArabic(timeInput.value);
+
+  setTimeout(() => {
+    allBookings.push({
+      name: nameInput.value,
+      day: dayInput.value,
+      time: timeInput.value,
+      status: 'active'
+    });
+    showToast(`تم حجز موعدك بنجاح يوم ${dayInput.value} الساعة ${displayTime}`);
+    nameInput.value = '';
+    updateTimes();
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = originalBtnHTML;
+  }, 450);
+});
+
+window.addEventListener('DOMContentLoaded', () => {
+  initDaySelect();
+  setupCustomSelect('customDaySelect', 'daySelect', 'dayTriggerText', () => updateTimes());
+  setupCustomSelect('customTimeSelect', 'timeSelect', 'timeTriggerText', null);
+  updateTimes();
+});
+</script>
+
+</body>
+</html>
