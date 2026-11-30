@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mazzarena - الرئيسية</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,500,0..1,0" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['IBM Plex Sans Arabic', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #22c55e, #15803d);
+      border-radius: 99px;
+    }
+
+    .material-symbols-rounded {
+      font-family: 'Material Symbols Rounded';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 20px;
+      line-height: 1;
+      display: inline-block;
+      white-space: nowrap;
+      direction: ltr;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #page-loader {
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    #page-loader.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .simple-spinner {
+      width: 38px;
+      height: 38px;
+      border: 3.5px solid #e2e8f0;
+      border-top-color: #16a34a;
+      border-radius: 50%;
+      animation: spinLoader 0.75s linear infinite;
+    }
+
+    @keyframes spinLoader {
+      to { transform: rotate(360deg); }
+    }
+
+    .farm-card {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 1.25rem;
+      overflow: hidden;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .farm-card:hover {
+      transform: translateY(-4px);
+      border-color: #86efac;
+      box-shadow: 0 16px 32px -12px rgba(22, 163, 74, 0.14);
+    }
+
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .custom-dropdown-menu {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px);
+      transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .custom-dropdown.open .custom-dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .custom-dropdown.open .chevron-icon {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="bg-slate-50/80 text-slate-800 antialiased flex flex-col min-h-screen selection:bg-emerald-200 selection:text-emerald-950">
+
+  <div id="page-loader" class="fixed inset-0 z-50 flex items-center justify-center bg-white">
+    <div class="simple-spinner"></div>
+  </div>
+
+<header class="sticky top-0 z-40 px-4 pt-3">
+    <nav class="glass-nav max-w-6xl mx-auto border border-slate-200/90 rounded-2xl px-4 sm:px-6 py-3 shadow-xs">
+      <div class="flex items-center justify-between gap-4">
+        
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-green-700 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+            <span class="material-symbols-rounded text-2xl">cottage</span>
+          </div>
+          <div class="leading-tight">
+            <span class="text-lg font-extrabold text-slate-900 tracking-tight block">مزارعنا</span>
+            <span class="font-mono text-[11px] font-bold text-emerald-600 tracking-wider block">MAZZARENA</span>
+          </div>
+        </a>
+
+        <div class="hidden md:flex items-center gap-7 text-sm font-bold text-slate-600">
+          <a href="#" onclick="document.getElementById('searchInput').focus();" class="text-emerald-600 transition-colors">المزارع المتاحة</a>
+          <a href="#" class="hover:text-emerald-600 transition-colors">كيف تعمل المنصة؟</a>
+          <a href="#" class="hover:text-emerald-600 transition-colors">الدعم الفني</a>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold text-xs sm:text-sm shadow-xs transition-all cursor-pointer">
+            <span class="material-symbols-rounded text-lg">add_home</span>
+            <span>أضف مزرعتك</span>
+          </button>
+
+          <button type="button" onclick="document.getElementById('mobileNavMenu').classList.toggle('hidden')" class="md:hidden w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center cursor-pointer transition-colors">
+            <span class="material-symbols-rounded text-xl">menu</span>
+          </button>
+        </div>
+
+      </div>
+
+      <div id="mobileNavMenu" class="hidden md:hidden pt-3 mt-3 border-t border-slate-100 flex flex-col gap-2 text-xs font-bold text-slate-600">
+        <a href="#farmsSection" onclick="document.getElementById('mobileNavMenu').classList.add('hidden')" class="px-3 py-2 rounded-xl bg-emerald-50 text-emerald-700">المزارع المتاحة</a>
+        <a href="#" onclick="resetFilters(); document.getElementById('mobileNavMenu').classList.add('hidden'); return false;" class="px-3 py-2 rounded-xl hover:bg-slate-50">جميع المناطق</a>
+        <a href="#searchInput" onclick="document.getElementById('mobileNavMenu').classList.add('hidden'); document.getElementById('searchInput').focus();" class="px-3 py-2 rounded-xl hover:bg-slate-50">البحث المتقدم</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="relative pt-9 pb-8 sm:pt-12 sm:pb-10 px-4">
+    <div class="absolute inset-0 pointer-events-none -z-10 overflow-hidden">
+      <div class="absolute top-0 right-1/4 w-72 h-72 bg-emerald-200/30 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-0 left-1/4 w-64 h-64 bg-lime-200/25 rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="max-w-4xl mx-auto text-center space-y-4">
+      <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 leading-tight tracking-tight">
+        احجز مزرعتك المثالية لعطلتك <br class="hidden sm:inline">
+        <span class="text-transparent bg-clip-text bg-gradient-to-l from-emerald-600 to-green-500">بكل سهولة وموثوقية</span>
+      </h1>
+
+      <p class="text-slate-500 text-xs sm:text-sm max-w-xl mx-auto leading-relaxed">
+		تصفح المزارع المجهزة بالكامل في مختلف المحافظات السورية
+      </p>
+
+      <div class="bg-white border-2 border-slate-200/90 focus-within:border-emerald-500 rounded-2xl p-2 shadow-lg shadow-emerald-950/5 max-w-3xl mx-auto mt-5 transition-all relative z-30">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+          
+          <div class="flex-1 relative">
+            <span class="material-symbols-rounded text-slate-400 text-xl absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+            <input 
+              type="text" 
+              id="searchInput" 
+              placeholder="ابحث باسم المزرعة أو المنطقة..." 
+              class="w-full pr-11 pl-3 py-2.5 rounded-xl bg-slate-50 border border-transparent focus:bg-white focus:border-emerald-200 text-xs sm:text-sm font-medium text-slate-800 placeholder-slate-400 focus:outline-none transition-all"
+            >
+          </div>
+
+          <div class="flex items-center gap-2">
+            <div class="custom-dropdown relative flex-1 sm:w-48" id="cityDropdown">
+              <button type="button" onclick="toggleDropdown('cityDropdown', event)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100/80 border border-slate-200/70 text-xs sm:text-sm font-bold text-slate-700 flex items-center justify-between gap-2 cursor-pointer transition-colors">
+                <span class="flex items-center gap-1.5 truncate">
+                  <span class="material-symbols-rounded text-emerald-600 text-lg shrink-0">location_on</span>
+                  <span id="citySelectedLabel" class="truncate">كل المحافظات</span>
+                </span>
+                <span class="material-symbols-rounded chevron-icon text-slate-400 text-lg transition-transform duration-200 shrink-0">expand_more</span>
+              </button>
+
+              <div class="custom-dropdown-menu absolute top-[calc(100%+6px)] right-0 left-0 bg-white border border-slate-200 rounded-2xl shadow-xl py-1.5 z-50 text-right">
+                <div onclick="selectCity('all', 'كل المحافظات')" class="city-opt px-3.5 py-2 text-xs sm:text-sm font-bold text-emerald-700 bg-emerald-50/70 cursor-pointer flex items-center justify-between">
+                  <span>كل المحافظات</span>
+                  <span class="material-symbols-rounded text-base">check</span>
+                </div>
+                <div onclick="selectCity('ريف دمشق', 'ريف دمشق')" class="city-opt px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer flex items-center justify-between">
+                  <span>ريف دمشق</span>
+                </div>
+                <div onclick="selectCity('طرطوس', 'طرطوس')" class="city-opt px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer flex items-center justify-between">
+                  <span>طرطوس</span>
+                </div>
+                <div onclick="selectCity('حمص', 'حمص')" class="city-opt px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer flex items-center justify-between">
+                  <span>حمص</span>
+                </div>
+                <div onclick="selectCity('اللاذقية', 'اللاذقية')" class="city-opt px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer flex items-center justify-between">
+                  <span>اللاذقية</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="custom-dropdown relative" id="filterDropdown">
+              <button type="button" onclick="toggleDropdown('filterDropdown', event)" title="تصفية حسب النوع" class="relative h-[42px] px-3.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200/70 hover:border-emerald-300 text-slate-700 hover:text-emerald-700 flex items-center justify-center gap-1.5 cursor-pointer transition-colors">
+                <span class="material-symbols-rounded text-xl">tune</span>
+                <span id="activeFilterDot" class="hidden w-2 h-2 rounded-full bg-emerald-600"></span>
+              </button>
+
+              <div class="custom-dropdown-menu absolute top-[calc(100%+6px)] left-0 w-48 bg-white border border-slate-200 rounded-2xl shadow-xl p-1.5 z-50 text-right">
+                <span class="block px-3 py-1.5 text-[11px] font-bold text-slate-400">تصفية حسب النوع</span>
+                <div onclick="selectType('all')" data-type="all" class="type-opt px-3 py-2 rounded-xl text-xs font-bold text-emerald-700 bg-emerald-50 cursor-pointer flex items-center justify-between">
+                  <span>الكل</span>
+                  <span class="material-symbols-rounded text-base">check</span>
+                </div>
+                <div onclick="selectType('مزرعة')" data-type="مزرعة" class="type-opt px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer flex items-center justify-between">
+                  <span>مزارع</span>
+                </div>
+                <div onclick="selectType('شاليه')" data-type="شاليه" class="type-opt px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer flex items-center justify-between">
+                  <span>شاليهات</span>
+                </div>
+                <div onclick="selectType('فيلا')" data-type="فيلا" class="type-opt px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer flex items-center justify-between">
+                  <span>فلل</span>
+                </div>
+              </div>
+            </div>
+
+            <button onclick="filterFarms()" class="h-[42px] px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center transition-colors cursor-pointer shrink-0">
+              <span>بحث</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main id="farmsSection" class="max-w-6xl mx-auto w-full px-4 pb-12 flex-1">
+    <div id="farmsGrid" class="flex flex-wrap justify-start gap-5"></div>
+
+    <div id="emptyState" class="hidden bg-white border border-slate-200 rounded-3xl p-8 text-center max-w-sm mx-auto my-6">
+      <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-3">
+        <span class="material-symbols-rounded text-2xl">search_off</span>
+      </div>
+      <h3 class="text-sm font-extrabold text-slate-900">لا توجد مزارع مطابقة لبحثك</h3>
+      <p class="text-xs text-slate-500 mt-1 mb-4">جرب اختيار منطقة أخرى أو مسح نص البحث</p>
+      <button onclick="resetFilters()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 cursor-pointer">
+        عرض المزارع كافةً
+      </button>
+    </div>
+  </main>
+
+  <footer class="py-6 px-4 text-center mt-auto">
+    <p class="text-xs text-slate-400">
+     هذه النسخة تجريبية من منصة فيلوكرا وليست مربوطة مع أي قاعدة بيانات، فقط لغرض التجربة قبل النشر
+    </p>
+  </footer>
+
+  <script>
+    const farmsData = [
+      {
+        id: 1,
+        title: "مزرعة العصافير",
+        city: "ريف دمشق",
+        area: "طريق المطار",
+        type: "مزرعة",
+        price: "1,200 ل.س",
+        rating: "4.9",
+        gradient: "from-emerald-700 via-emerald-600 to-teal-500",
+        features: ["مسبح", "مكان شواء", "طاقة شمسية", "واي فاي", "موقف سيارات"]
+      }
+    ];
+
+    let selectedCity = 'all';
+    let selectedType = 'all';
+
+    function toggleDropdown(id, event) {
+      event.stopPropagation();
+      const target = document.getElementById(id);
+      document.querySelectorAll('.custom-dropdown').forEach(el => {
+        if (el !== target) el.classList.remove('open');
+      });
+      target.classList.toggle('open');
+    }
+
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.custom-dropdown').forEach(el => el.classList.remove('open'));
+    });
+
+    function selectCity(val, label) {
+      selectedCity = val;
+      document.getElementById('citySelectedLabel').textContent = label;
+      document.querySelectorAll('.city-opt').forEach(opt => {
+        const text = opt.querySelector('span').textContent.trim();
+        const isMatch = text === label;
+        opt.className = isMatch
+          ? 'city-opt px-3.5 py-2 text-xs sm:text-sm font-bold text-emerald-700 bg-emerald-50/70 cursor-pointer flex items-center justify-between'
+          : 'city-opt px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer flex items-center justify-between';
+        const existingCheck = opt.querySelector('.material-symbols-rounded');
+        if (isMatch && !existingCheck) {
+          opt.insertAdjacentHTML('beforeend', '<span class="material-symbols-rounded text-base">check</span>');
+        } else if (!isMatch && existingCheck) {
+          existingCheck.remove();
+        }
+      });
+      document.getElementById('cityDropdown').classList.remove('open');
+      filterFarms();
+    }
+
+    function selectType(val) {
+      selectedType = val;
+      document.getElementById('activeFilterDot').classList.toggle('hidden', val === 'all');
+      document.querySelectorAll('.type-opt').forEach(opt => {
+        const isMatch = opt.dataset.type === val;
+        opt.className = isMatch
+          ? 'type-opt px-3 py-2 rounded-xl text-xs font-bold text-emerald-700 bg-emerald-50 cursor-pointer flex items-center justify-between'
+          : 'type-opt px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer flex items-center justify-between';
+        const existingCheck = opt.querySelector('.material-symbols-rounded');
+        if (isMatch && !existingCheck) {
+          opt.insertAdjacentHTML('beforeend', '<span class="material-symbols-rounded text-base">check</span>');
+        } else if (!isMatch && existingCheck) {
+          existingCheck.remove();
+        }
+      });
+      document.getElementById('filterDropdown').classList.remove('open');
+      filterFarms();
+    }
+
+    function renderFarms(list) {
+      const grid = document.getElementById('farmsGrid');
+      const empty = document.getElementById('emptyState');
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = list.map(farm => `
+        <article class="farm-card w-full max-w-[330px] flex flex-col justify-between">
+          <div>
+            <div class="h-32 bg-gradient-to-br ${farm.gradient} relative p-3.5 flex flex-col justify-between text-white">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-xs text-[11px] font-bold">
+                  ${farm.type}
+                </span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/30 backdrop-blur-xs text-[11px] font-mono font-bold">
+                  <span class="material-symbols-rounded text-amber-300 text-xs" style="font-variation-settings:'FILL' 1">star</span>
+                  ${farm.rating}
+                </span>
+              </div>
+
+              <div>
+                <span class="inline-flex items-center gap-1 bg-black/25 px-2 py-0.5 rounded-md text-[11px] font-bold">
+                  <span class="material-symbols-rounded text-xs">location_on</span>
+                  ${farm.city} - ${farm.area}
+                </span>
+              </div>
+            </div>
+
+            <div class="p-4">
+              <h3 class="text-base font-extrabold text-slate-900 mb-2.5 truncate">${farm.title}</h3>
+
+              <div class="flex flex-wrap gap-1.5">
+                ${farm.features.slice(0, 3).map(f => `
+                  <span class="px-2 py-0.5 rounded-md bg-emerald-50/80 text-emerald-800 border border-emerald-100 text-[11px] font-semibold">
+                    ${f}
+                  </span>
+                `).join('')}
+                ${farm.features.length > 3 ? `<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[11px] font-bold">+${farm.features.length - 3}</span>` : ''}
+              </div>
+            </div>
+          </div>
+
+          <div class="px-4 pb-4 pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-bold text-slate-400 block">الليلة</span>
+              <span class="font-mono text-xs sm:text-sm font-extrabold text-emerald-700">${farm.price}</span>
+            </div>
+
+            <button type="button" class="group inline-flex items-center gap-1 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold text-xs transition-all cursor-pointer">
+              <span>حجز</span>
+              <span class="material-symbols-rounded text-sm transition-transform duration-200 group-hover:-translate-x-1">arrow_back</span>
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function filterFarms() {
+      const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+
+      const filtered = farmsData.filter(f => {
+        const matchQuery = !q || f.title.toLowerCase().includes(q) || f.area.toLowerCase().includes(q) || f.city.toLowerCase().includes(q);
+        const matchCity = selectedCity === 'all' || f.city === selectedCity;
+        const matchType = selectedType === 'all' || f.type === selectedType;
+        return matchQuery && matchCity && matchType;
+      });
+
+      renderFarms(filtered);
+    }
+
+    function resetFilters() {
+      document.getElementById('searchInput').value = '';
+      selectCity('all', 'كل المحافظات');
+      selectType('all');
+    }
+
+    document.getElementById('searchInput').addEventListener('input', filterFarms);
+
+    window.addEventListener('load', () => {
+      const loader = document.getElementById('page-loader');
+      if (loader) {
+        loader.classList.add('fade-out');
+        setTimeout(() => loader.remove(), 400);
+      }
+    });
+
+    renderFarms(farmsData);
+  </script>
+
+</body>
+</html>
